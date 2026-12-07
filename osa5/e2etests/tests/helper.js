@@ -7,4 +7,11 @@ const createBlog = async ({ title, author, url }, { page }) => {
   await page.getByRole('button', { name: 'create' }).click()
 }
 
-export { createBlog }
+const loginWith = async (page, username, password)  => {
+  await page.getByRole('button', { name: 'login' }).click()
+  await page.getByLabel('username').fill(username)
+  await page.getByLabel('password').fill(password)
+  await page.getByRole('button', { name: 'login' }).click()
+}
+
+export { loginWith, createBlog }
